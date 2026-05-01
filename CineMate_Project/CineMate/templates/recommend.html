@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="container py-5">
+  <div class="section-title mt-4"><h2>Smart Movie Recommendation</h2><p>Enter a genre, mood, actor style, or movie type.</p></div>
+  <form method="POST" class="search-box">
+    <input name="query" value="{{ query }}" class="form-control form-control-lg" placeholder="Example: sci-fi action thriller" required>
+    <button class="btn btn-primary btn-lg">Recommend</button>
+  </form>
+  <div class="movie-grid mt-4">
+    {% for m in results %}
+    <div class="movie-card">
+      <img src="{{ m.poster }}" alt="{{ m.title }}">
+      <div class="p-3">
+        <h5>{{ m.title }}</h5><p class="genre">{{ m.genres }}</p><p class="small text-white-50">{{ m.overview[:100] }}...</p>
+        <div class="d-flex justify-content-between mb-2"><span>⭐ {{ m.rating }}</span><span>{{ m.match }}% match</span></div>
+        <form method="POST" action="{{ url_for('favorite') }}"><input type="hidden" name="title" value="{{ m.title }}"><button class="btn btn-outline-light btn-sm w-100">Add Favorite</button></form>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

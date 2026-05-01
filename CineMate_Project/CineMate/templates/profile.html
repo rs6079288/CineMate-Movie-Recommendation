@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="container py-5">
+  <div class="profile-card mt-4">
+    <div class="avatar">{{ user.name[0].upper() }}</div>
+    <h2>{{ user.name }}</h2><p>{{ user.email }}</p><small>Member since {{ user.created_at.strftime('%d %b %Y') }}</small>
+  </div>
+  <div class="panel mt-4">
+    <h4>Your Favorite Movies</h4>
+    {% if favorites %}
+      {% for f in favorites %}<div class="rank-row"><span>♥</span><b>{{ f.movie_title }}</b><em>{{ f.created_at.strftime('%d %b') }}</em></div>{% endfor %}
+    {% else %}<p class="text-white-50">No favorites yet. Add from recommendation page.</p>{% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="badge text-bg-danger mb-3">AI Movie Recommendation System</span>
+        <h1>Find your next favorite movie with <span>CineMate</span></h1>
+        <p class="lead">A smart ML-based platform with login, dashboard, profile, API endpoints, latest movie posters and ratings.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">Get Started</a>
+          <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">Login</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-card">
+          <h4><i class="fa-solid fa-wand-magic-sparkles me-2"></i>Try Example Searches</h4>
+          <p>“sci-fi action”, “romantic drama”, “Indian action”, “superhero adventure”</p>
+          <div class="mini-orbit"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="container py-5">
+  <div class="section-title"><h2>New Released / Now Playing Movies</h2><p>Posters and ratings powered by TMDB when API key is added.</p></div>
+  <div class="movie-grid">
+    {% for m in releases %}
+    <div class="movie-card">
+      <img src="{{ m.poster }}" alt="{{ m.title }}">
+      <div class="p-3">
+        <h5>{{ m.title }}</h5>
+        <p class="small text-white-50">{{ m.overview[:95] }}...</p>
+        <div class="d-flex justify-content-between"><span>⭐ {{ m.rating }}</span><span>{{ m.release_date }}</span></div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
